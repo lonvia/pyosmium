@@ -1,11 +1,6 @@
 name: Build
 
-on:
-  push:
-    tags:
-      - v**
-    paths:
-      - CHANGELOG.md
+on: [push]
 
 jobs:
   build_wheels:
