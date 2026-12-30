@@ -273,7 +273,7 @@ jobs:
         strategy:
             fail-fast: false
             matrix:
-                compiler: [gcc-old, clang-old, gcc, clang, macos-intel, macos-arm]
+                compiler: [gcc-old, clang-old, gcc, clang, macos-arm]
                 include:
                     - compiler: gcc-old
                       cc: gcc-12
@@ -303,11 +303,6 @@ jobs:
                       python: "3.15"
                       deps: develop
                       flavour: linux
-                    - compiler: macos-intel
-                      platform: macos-15-intel
-                      python: "3.10"
-                      deps: develop
-                      flavour: macos
                     - compiler: macos-arm
                       platform: macos-26
                       python: "3.15"
