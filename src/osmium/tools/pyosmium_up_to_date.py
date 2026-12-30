@@ -39,7 +39,6 @@ cookies to the server and will save received cookies to the jar file.
 """
 from typing import Any
 import sys
-import traceback
 import logging
 import http.cookiejar
 
@@ -257,21 +256,12 @@ def pyosmium_up_to_date(args: list[str]) -> int:
     options = get_arg_parser(from_main=True).parse_args(args)
     log.setLevel(max(3 - options.loglevel, 0) * 10)
 
-    try:
-        start = compute_start_point(options)
-    except RuntimeError as e:
-        log.error(str(e))
-        return 2
+    start = compute_start_point(options)
 
-    try:
-        if start.source is None:
-            return update_from_osm_server(start, options)
+    if start.source is None:
+        return update_from_osm_server(start, options)
 
-        return update_from_custom_server(start, options)
-    except Exception:
-        traceback.print_exc()
-
-    return 254
+    return update_from_custom_server(start, options)
 
 
 def main() -> int:
@@ -279,4 +269,11 @@ def main() -> int:
                         format='%(asctime)s %(levelname)s: %(message)s',
                         datefmt='%Y-%m-%d %H:%M:%S')
 
-    return pyosmium_up_to_date(sys.argv[1:])
+    try:
+        return pyosmium_up_to_date(sys.argv[1:])
+    except ArgumentTypeError as ae:
+        log.error(str(ae))
+    except Exception as e:
+        log.exception(str(e))
+
+    return 254

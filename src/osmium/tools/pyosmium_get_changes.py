@@ -32,7 +32,7 @@ cookies to the server and will save received cookies to the jar file.
 import sys
 import logging
 from textwrap import dedent as msgfmt
-from argparse import ArgumentParser, RawDescriptionHelpFormatter
+from argparse import ArgumentParser, RawDescriptionHelpFormatter, ArgumentTypeError
 import http.cookiejar
 
 from ..replication import server as rserv
@@ -231,4 +231,9 @@ def main() -> int:
                         format='%(asctime)s %(levelname)s: %(message)s',
                         datefmt='%Y-%m-%d %H:%M:%S')
 
-    return pyosmium_get_changes(sys.argv[1:])
+    try:
+        return pyosmium_get_changes(sys.argv[1:])
+    except ArgumentTypeError as ae:
+        log.error(str(ae))
+
+    return 2
